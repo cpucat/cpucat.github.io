@@ -20,9 +20,9 @@ tr:nth-child(even) {
 }
 
 #mainWrapper {
-  width: 95%;
-  height: 95%;
-  margin:auto;
+  width: 99%;
+  height: 98%;
+  margin: 0;
   opacity: 1;
 
   padding-right: 0.5%;
@@ -32,7 +32,7 @@ tr:nth-child(even) {
   justify-content: space-between;
   align-items: center;
   gap: 1%;
-  overflow: hidden;
+  overflow: auto;
 }
 
 #mainContent {
@@ -47,6 +47,7 @@ tr:nth-child(even) {
 
 #sidebarWrapper {
   width: 20%;
+  height: 100%;
   align-self: flex-start;
   overflow: auto;
 }
