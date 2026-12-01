@@ -1,220 +1,206 @@
-<!DOCTYPE html>
-
-<html>
-  <head>
-      <title>CPU-1 Simulator</title>
-      <link rel="stylesheet" href="/main.css">
-  </head>
-  <body>
-    <div id="mainWrapper">
-      <div id="mainContent">
-        <p><a href="/" style="float:right;">Back to Main</a></p>
-        <h1>CPU-1 Simulator</h1>
-        <p>Accumulator:</p>
-        <p id="accumulatorDisplay">░░░░░</p>
-        <br>
-        <p>HALT:</p>
-        <p id="haltLight">░</p>
-        <p>SKIP:</p>
-        <p id="skipLight">░</p>
-        <br>
-        <table>
-          <tr>
-            <th>
-            <p>Ram view (Hex):</p>
-            </th>
-
-            <th>
+<!doctype html>
+<head>  <meta charset="utf-8"> <link rel="stylesheet" href="/main.css"> </head>
+<body>
+    <h1>CPU-1 Simulator</h1>
+    <p>Accumulator:</p>
+    <p id="accumulatorDisplay">░░░░░</p>
+    <br>
+    <p>HALT:</p>
+    <p id="haltLight">░</p>
+    <p>SKIP:</p>
+    <p id="skipLight">░</p>
+    <br>
+    <table>
+      <tr>
+        <th>
+          <p>Ram view (Hex):</p>
+        </th>
+        <th>
             <p>Data entry (Hex):</p>
-            </th>
+        </th>
+        <th>
+          <p>Opcode entry (Hex):</p>
+        </th>
 
+        <th>
+          <p>Program Counter / Autorun</p>
+        </th>
 
-            <th>
-            <p>Opcode entry (Hex):</p>
-            </th>
-
-            <th>
-            <p>Program Counter / Autorun</p>
-            </th>
-
-          </tr>
-          <tr>
-            <th>
-            <textarea id="rDisplay" style="resize: none; overflow: hidden;" rows="4" cols="20" disabled>
+      </tr>
+      <tr>
+        <th>
+          <textarea id="rDisplay" style="resize: none; overflow: hidden;" rows="4" cols="20" disabled>
 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00
-            </textarea>
-            </th>
-            <th>
-                <form>
-                    <select class="form-control"  id='userData0' onChange="updateUserData()"></select><select class="form-control"  id='userData1' onChange="updateUserData()"></select><select class="form-control"  id='userData2' onChange="updateUserData()"></select><select class="form-control"  id='userData3' onChange="updateUserData()"></select><select class="form-control"  id='userData4' onChange="updateUserData()"></select><select class="form-control"  id='userData5' onChange="updateUserData()"></select><select class="form-control"  id='userData6' onChange="updateUserData()"></select><select class="form-control"  id='userData7' onChange="updateUserData()"></select><br>
-                    <select class="form-control"  id='userData8' onChange="updateUserData()"></select><select class="form-control"  id='userData9' onChange="updateUserData()"></select><select class="form-control"  id='userData10' onChange="updateUserData()"></select><select class="form-control"  id='userData11' onChange="updateUserData()"></select><select class="form-control"  id='userData12' onChange="updateUserData()"></select><select class="form-control"  id='userData13' onChange="updateUserData()"></select><select class="form-control"  id='userData14' onChange="updateUserData()"></select><select class="form-control"  id='userData15' onChange="updateUserData()"></select><br>
-                    <select class="form-control"  id='userData16' onChange="updateUserData()"></select><select class="form-control"  id='userData17' onChange="updateUserData()"></select><select class="form-control"  id='userData18' onChange="updateUserData()"></select><select class="form-control"  id='userData19' onChange="updateUserData()"></select><select class="form-control"  id='userData20' onChange="updateUserData()"></select><select class="form-control"  id='userData21' onChange="updateUserData()"></select><select class="form-control"  id='userData22' onChange="updateUserData()"></select><select class="form-control"  id='userData23' onChange="updateUserData()"></select><br>
-                    <select class="form-control"  id='userData24' onChange="updateUserData()"></select><select class="form-control"  id='userData25' onChange="updateUserData()"></select><select class="form-control"  id='userData26' onChange="updateUserData()"></select><select class="form-control"  id='userData27' onChange="updateUserData()"></select><select class="form-control"  id='userData28' onChange="updateUserData()"></select><select class="form-control"  id='userData29' onChange="updateUserData()"></select><select class="form-control"  id='userData30' onChange="updateUserData()"></select><select class="form-control"  id='userData31' onChange="updateUserData()"></select>
-                </form>
-            </th>
-            <th>
-                <form>
-                    <select class="form-control"  id='userOpcode0' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode1' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode2' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode3' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode4' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode5' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode6' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode7' onChange="updateUserOpcode()"></select><br>
-                    <select class="form-control"  id='userOpcode8' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode9' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode10' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode11' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode12' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode13' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode14' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode15' onChange="updateUserOpcode()"></select><br>
-                    <select class="form-control"  id='userOpcode16' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode17' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode18' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode19' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode20' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode21' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode22' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode23' onChange="updateUserOpcode()"></select><br>
-                    <select class="form-control"  id='userOpcode24' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode25' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode26' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode27' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode28' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode29' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode30' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode31' onChange="updateUserOpcode()"></select>
-                </form>
-            </th>
-            <th>
-              <p id="programInfoDisp">NOP 00</p>
-              <p id="pcDisp">00</p>
-              <input type="button" id="SingleStep" value="Single Step">
-            </th>
-          </tr>
-        </table>
-        <br><br>
+          </textarea>
+        </th>
+        <th>
+          <form>
+            <select class="form-control"  id='userData0' onChange="updateUserData()"></select><select class="form-control"  id='userData1' onChange="updateUserData()"></select><select class="form-control"  id='userData2' onChange="updateUserData()"></select><select class="form-control"  id='userData3' onChange="updateUserData()"></select><select class="form-control"  id='userData4' onChange="updateUserData()"></select><select class="form-control"  id='userData5' onChange="updateUserData()"></select><select class="form-control"  id='userData6' onChange="updateUserData()"></select><select class="form-control"  id='userData7' onChange="updateUserData()"></select><br>
+            <select class="form-control"  id='userData8' onChange="updateUserData()"></select><select class="form-control"  id='userData9' onChange="updateUserData()"></select><select class="form-control"  id='userData10' onChange="updateUserData()"></select><select class="form-control"  id='userData11' onChange="updateUserData()"></select><select class="form-control"  id='userData12' onChange="updateUserData()"></select><select class="form-control"  id='userData13' onChange="updateUserData()"></select><select class="form-control"  id='userData14' onChange="updateUserData()"></select><select class="form-control"  id='userData15' onChange="updateUserData()"></select><br>
+            <select class="form-control"  id='userData16' onChange="updateUserData()"></select><select class="form-control"  id='userData17' onChange="updateUserData()"></select><select class="form-control"  id='userData18' onChange="updateUserData()"></select><select class="form-control"  id='userData19' onChange="updateUserData()"></select><select class="form-control"  id='userData20' onChange="updateUserData()"></select><select class="form-control"  id='userData21' onChange="updateUserData()"></select><select class="form-control"  id='userData22' onChange="updateUserData()"></select><select class="form-control"  id='userData23' onChange="updateUserData()"></select><br>
+            <select class="form-control"  id='userData24' onChange="updateUserData()"></select><select class="form-control"  id='userData25' onChange="updateUserData()"></select><select class="form-control"  id='userData26' onChange="updateUserData()"></select><select class="form-control"  id='userData27' onChange="updateUserData()"></select><select class="form-control"  id='userData28' onChange="updateUserData()"></select><select class="form-control"  id='userData29' onChange="updateUserData()"></select><select class="form-control"  id='userData30' onChange="updateUserData()"></select><select class="form-control"  id='userData31' onChange="updateUserData()"></select>
+            </form>
+          </th>
+          <th>
+            <form>
+              <select class="form-control"  id='userOpcode0' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode1' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode2' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode3' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode4' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode5' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode6' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode7' onChange="updateUserOpcode()"></select><br>
+              <select class="form-control"  id='userOpcode8' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode9' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode10' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode11' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode12' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode13' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode14' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode15' onChange="updateUserOpcode()"></select><br>
+              <select class="form-control"  id='userOpcode16' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode17' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode18' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode19' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode20' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode21' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode22' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode23' onChange="updateUserOpcode()"></select><br>
+              <select class="form-control"  id='userOpcode24' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode25' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode26' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode27' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode28' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode29' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode30' onChange="updateUserOpcode()"></select><select class="form-control"  id='userOpcode31' onChange="updateUserOpcode()"></select>
+            </form>
+          </th>
+          <th>
+            <p id="programInfoDisp">NOP 00</p>
+            <p id="pcDisp">00</p>
+            <input type="button" id="SingleStep" value="Single Step">
+          </th>
+        </tr>
+      </table>
+      <br><br>
 
-        <form>
-            <label>Instruction:</label>
-            <input type="checkbox" id="instruction1Box">
-            <input type="checkbox" id="instruction2Box">
-            <input type="checkbox" id="instruction3Box">
-            <input type="checkbox" id="instruction4Box">
-            <br>
-            <label>Data:</label>
-            <input type="checkbox" id="data1Box">
-            <input type="checkbox" id="data2Box">
-            <input type="checkbox" id="data3Box">
-            <input type="checkbox" id="data4Box">
-            <input type="checkbox" id="data5Box">
-        </form>
-
-
-
+      <form>
+        <label>Instruction:</label>
+        <input type="checkbox" id="instruction1Box">
+        <input type="checkbox" id="instruction2Box">
+        <input type="checkbox" id="instruction3Box">
+        <input type="checkbox" id="instruction4Box">
         <br>
+        <label>Data:</label>
+        <input type="checkbox" id="data1Box">
+        <input type="checkbox" id="data2Box">
+        <input type="checkbox" id="data3Box">
+        <input type="checkbox" id="data4Box">
+        <input type="checkbox" id="data5Box">
+      </form>
 
-        <input type="button" id="GO" value="GO (Clears HALT)">
-        <input type="button" id="CLK" value="CLOCK">
-        <input type="button" id="RESET" value="RESET">
+      <br>
 
-        <br>
-        <br>
+      <input type="button" id="GO" value="GO (Clears HALT)">
+      <input type="button" id="CLK" value="CLOCK">
+      <input type="button" id="RESET" value="RESET">
 
-        <!--BEHOLD! MY HUGE TABLE OF GARBAGE!-->
-        <h1>Opcode List</h1>
-        <table>
-          <tr>
-            <th>Bin</th>
-            <th>Hex</th>
-            <th>Mnemonic</th>
-            <th>Description</th>
-          </tr>
-          <tr>
-            <td>0000</td>
-            <td>0</td>
-            <td>NOP</td>
-            <td>Does Nothing</td>
-          </tr>
-          <tr>
-            <td>0001</td>
-            <td>1</td>
-            <td>NAND</td>
-            <td>A = A NAND DATA</td>
-          </tr>
-          <tr>
-            <td>0010</td>
-            <td>2</td>
-            <td>AND</td>
-            <td>A = A AND DATA</td>
-          </tr>
-          <tr>
-            <td>0011</td>
-            <td>3</td>
-            <td>XOR</td>
-            <td>A = A XOR DATA</td>
-          </tr>
-          <tr>
-            <td>0100</td>
-            <td>4</td>
-            <td>OR</td>
-            <td>A = A OR DATA</td>
-          </tr>
-          <tr>
-            <td>0101</td>
-            <td>5</td>
-            <td>TR</td>
-            <td>A = DATA</td>
-          </tr>
-          <tr>
-            <td>0110</td>
-            <td>6</td>
-            <td>SKIP A=D</td>
-            <td>Skips next instruction if A = DATA</td>
-          </tr>
-          <tr>
-            <td>0111</td>
-            <td>7</td>
-            <td>ADD</td>
-            <td>A = A + DATA</td>
-          </tr>
-          <tr>
-            <td>1000</td>
-            <td>8</td>
-            <td>SUB</td>
-            <td>A = A - DATA</td>
-          </tr>
-          <tr>
-            <td>1001</td>
-            <td>9</td>
-            <td>NOT</td>
-            <td>A = !A</td>
-          </tr>
-          <tr>
-            <td>1010</td>
-            <td>A</td>
-            <td>STO A, $D</td>
-            <td>Loads A into the address pointed to by DATA</td>
-          </tr>
-          <tr>
-            <td>1100</td>
-            <td>B</td>
-            <td>LD $D, A</td>
-            <td>Loads the value in $DATA into the accumulator</td>
-          </tr>
-          <tr>
-            <td>1100</td>
-            <td>C</td>
-            <td>SKIP A != D</td>
-            <td>Skips next cycle if A != DATA</td>
-          </tr>
-          <tr>
-            <td>1101</td>
-            <td>D</td>
-            <td>LD A, PC</td>
-            <td>Loads A into the Program Counter (Not required for implementation)</td>
-          </tr>
-          <tr>
-            <td>1110</td>
-            <td>E</td>
-            <td>ROT A</td>
-            <td>Rotates the bits in A to the right (LSB -> MSB)</td>
-          </tr>
-          <tr>
-            <td>1111</td>
-            <td>F</td>
-            <td>HALT</td>
-            <td>Stops any more instructions from being executed</td>
-          </tr>
-        </table>
+      <br>
+      <br>
 
-        <br>
+      <!--BEHOLD! MY HUGE TABLE OF GARBAGE!-->
+      <h1>Opcode List</h1>
+      <table>
+        <tr>
+          <th>Bin</th>
+          <th>Hex</th>
+          <th>Mnemonic</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td>0000</td>
+          <td>0</td>
+          <td>NOP</td>
+          <td>Does Nothing</td>
+        </tr>
+        <tr>
+          <td>0001</td>
+          <td>1</td>
+          <td>NAND</td>
+          <td>A = A NAND DATA</td>
+        </tr>
+        <tr>
+          <td>0010</td>
+          <td>2</td>
+          <td>AND</td>
+          <td>A = A AND DATA</td>
+        </tr>
+        <tr>
+          <td>0011</td>
+          <td>3</td>
+          <td>XOR</td>
+          <td>A = A XOR DATA</td>
+        </tr>
+        <tr>
+          <td>0100</td>
+          <td>4</td>
+          <td>OR</td>
+          <td>A = A OR DATA</td>
+        </tr>
+        <tr>
+          <td>0101</td>
+          <td>5</td>
+          <td>TR</td>
+          <td>A = DATA</td>
+        </tr>
+        <tr>
+          <td>0110</td>
+          <td>6</td>
+          <td>SKIP A=D</td>
+          <td>Skips next instruction if A = DATA</td>
+        </tr>
+        <tr>
+          <td>0111</td>
+          <td>7</td>
+          <td>ADD</td>
+          <td>A = A + DATA</td>
+        </tr>
+        <tr>
+          <td>1000</td>
+          <td>8</td>
+          <td>SUB</td>
+          <td>A = A - DATA</td>
+        </tr>
+        <tr>
+          <td>1001</td>
+          <td>9</td>
+          <td>NOT</td>
+          <td>A = !A</td>
+        </tr>
+        <tr>
+          <td>1010</td>
+          <td>A</td>
+          <td>STO A, $D</td>
+          <td>Loads A into the address pointed to by DATA</td>
+        </tr>
+        <tr>
+          <td>1100</td>
+          <td>B</td>
+          <td>LD $D, A</td>
+          <td>Loads the value in $DATA into the accumulator</td>
+        </tr>
+        <tr>
+          <td>1100</td>
+          <td>C</td>
+          <td>SKIP A != D</td>
+          <td>Skips next cycle if A != DATA</td>
+        </tr>
+        <tr>
+          <td>1101</td>
+          <td>D</td>
+          <td>LD A, PC</td>
+          <td>Loads A into the Program Counter (Not required for implementation)</td>
+        </tr>
+        <tr>
+          <td>1110</td>
+          <td>E</td>
+          <td>ROT A</td>
+          <td>Rotates the bits in A to the right (LSB -> MSB)</td>
+        </tr>
+        <tr>
+          <td>1111</td>
+          <td>F</td>
+          <td>HALT</td>
+          <td>Stops any more instructions from being executed</td>
+        </tr>
+      </table>
+      <br>
 
-        <p><img src="/images/CPU-1-LogisimExport.png" alt="Logisim Diagram of this computer" style="float:right;width:50%;height:50%;">The LogiSim version of this computer is available for download <a href="/files/CPU-1-Logisim.circ" download>here.</a></p>
-        <br>
-        <p>The instruction with opcode 1101 (LD A, PC) is not required for implementation, as this processor was designed to be able to be used with a paper tape reader for simpler operation via the SKIP instructions, which also allows for longer programs to be created.</p>
-        <p>This processor's opcode list was inspired by the Intel 4004 and UE-1.</p>
-        <p>The odd data length (5 bits) was chosen for the ability to display baudot code.</p>
-        <img src="/images/CPU-1-LogisimExport-annotated.png" alt="Annotated Logisim Diagram of this computer" style="float:right;width:50%;height:50%;">
+      <p>The LogiSim version of this computer is available for download <a href="/files/CPU-1-Logisim.circ" download>here.</a></p>
+      <br>
+      <p>The instruction with opcode 1101 (LD A, PC) is not required for implementation, as this processor was designed to be able to be used with a paper tape reader for simpler operation via the SKIP instructions, which also allows for longer programs to be created.</p>
+      <p>This processor's opcode list was inspired by the Intel 4004 and UE-1.</p>
+      <p>The odd data length (5 bits) was chosen for the ability to display baudot code.</p>
+      <img src="/images/CPU-1-LogisimExport-annotated.png" alt="Annotated Logisim Diagram of this computer" style="width:35%;height:35%;"><img src="/images/CPU-1-LogisimExport.png" alt="Logisim Diagram of this computer" style="width:35%;height:35%;">
 
-        <script>
+      <script>
             //░ for 0, ▓ for 1.
             const accumulatorDisplay = document.getElementById("accumulatorDisplay");
             const haltLight = document.getElementById("haltLight");
@@ -712,8 +698,5 @@
                 updateBlinkenLights(accumulator1, accumulator2, accumulator3, accumulator4, accumulator5, skip, halt);
             }
 
-        </script>
-      </div>
-    </div>
-  </body>
-</html>
+      </script>
+</body>

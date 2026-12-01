@@ -1,0 +1,12 @@
+html {
+    background: url('/images/backgroundtile.gif') center center repeat;
+    background-size: 2em;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    height: 100%;
+    padding-top: 0.5%;
+    margin: 0;
+}
