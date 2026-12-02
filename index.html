@@ -24,8 +24,14 @@
           </a>
         </div>
         <br>
+        <div id="jsWarn">
+          <div class="sidebarContent">
+            <p>This page probably won't work right without JavaScript. If you're seeing this, it's probably because JavaScript is not enabled.</p>
+          </div>
+          <br>
+        </div>
         <div class="sidebarContent">
-          <p>Questions? Something's Broken? Email <a href="mailto:webmaster@cpuc.at" target="_blank">webmaster@cpuc.at</a>, and if I remember to check the inbox, you might even get a response!</p>
+          <p>Questions? Something's Broken? Email <a href="mailto:webmaster@cpuc.at" target="_blank">web<wbr>master<wbr>@cpuc<wbr>.at</a>, and if I remember to check the inbox, you might even get a response!</p>
         </div>
         <br>
         <div class="sidebarContent">
@@ -57,6 +63,8 @@
   </body>
 
   <script>
+
+  document.getElementById("jsWarn").remove();
 
   function replaceContent(name) {
       document.getElementById("contentFrame").src = name;
