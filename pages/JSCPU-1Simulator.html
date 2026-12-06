@@ -1,6 +1,21 @@
 <!doctype html>
-<head>  <meta charset="utf-8"> <link rel="stylesheet" href="/main.css"> </head>
+<head>
+    <title>CPU-1 Simulator</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="/main.css">
+</head>
 <body>
+
+    <div id="jsWarn">
+        <div class="sidebarContent" style="background-color: red;">
+            <p>This page won't work right without JavaScript. If you're seeing this, it's probably because JavaScript is not enabled.</p>
+        </div>
+        <br>
+    </div>
+
+    <div id="content">
+
+
     <h1>CPU-1 Simulator</h1>
     <p>Accumulator:</p>
     <p id="accumulatorDisplay">░░░░░</p>
@@ -699,4 +714,7 @@
             }
 
       </script>
+      </div>
+
+    <script src="/wrapperController.js" defer></script>
 </body>

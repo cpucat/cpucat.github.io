@@ -8,6 +8,14 @@
         <pubDate>Mon, 30 Sep 2026 17:00:00 PST</pubDate>
 
         <item>
+            <title>Frames are BANISHED</title>
+            <description>I managed to do a massive rewrite of this website so there ARENT ANY FRAMES ANYMORE!</description>
+            <link>http://cpuc.at/feed.xml</link>
+            <guid isPermaLink="false">0000000002</guid>
+            <pubDate>Sat, 5 Dec 2026 17:00:00 PST</pubDate>
+        </item>
+
+        <item>
             <title>Initial Entry</title>
             <description>I Got the RSS Feed working, (took long enough).</description>
             <link>http://cpuc.at/feed.xml</link>
