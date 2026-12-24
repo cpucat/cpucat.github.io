@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <title>The Amazing Squid Voiceline Game</title>
 
         <style>
             body {
@@ -182,7 +183,8 @@
                     if (numberOfGuessedVoicelines != totalVoiceLines) {
                         let choice = Math.floor(Math.random() * 4);
 
-                        successNoises[choice].fastSeek(0);
+                        successNoises[choice].pause();
+                        successNoises[choice].currentTime = 0;
                         successNoises[choice].play();
                     } else {
                         winNoise.play();
@@ -192,7 +194,8 @@
 
                 } else {
                     let choice = Math.floor(Math.random() * 4);
-                    failNoises[choice].fastSeek(0);
+                    failNoises[choice].pause();
+                    failNoises[choice].currentTime = 0;
                     failNoises[choice].play();
                 }
 
