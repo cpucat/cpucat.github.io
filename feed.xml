@@ -4,8 +4,16 @@
         <title>Cpucat's Garbage</title>
         <description>Cpuc.at RSS Feed</description>
         <link>http://cpuc.at/</link>
-        <lastBuildDate>Mon, 30 Sep 2026 17:00:00 PST</lastBuildDate>
-        <pubDate>Mon, 30 Sep 2026 17:00:00 PST</pubDate>
+        <lastBuildDate>Thu, 24 Dec 2026 17:00:00 PST</lastBuildDate>
+        <pubDate>Thu, 24 Sep Dec 17:00:00 PST</pubDate>
+
+        <item>
+            <title>Squid Voiceline... Game... Thing.</title>
+            <description>I wrote a 'game' where you type as many voice lines as you can remember from WYS.</description>
+            <link>http://cpuc.at/feed.xml</link>
+            <guid isPermaLink="false">0000000003</guid>
+            <pubDate>Thu, 24 Dec 2026 12:00:00 PST</pubDate>
+        </item>
 
         <item>
             <title>Frames are BANISHED</title>
