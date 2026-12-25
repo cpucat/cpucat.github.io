@@ -1,16 +1,20 @@
+:root {
+  --margin-size: 2vmin;
+}
+
 html {
   background: url('/images/backgroundtile.gif') center center repeat;
-  background-size: 2em;
-  height: 100%;
+  background-size: 3.25em;
   overflow: hidden;
+  height: 100%;
   margin: 0;
+  box-sizing: border-box;
 }
 
 body {
   height: 100%;
-  padding-top: 0.35%;
-  padding-bottom: 0.5%;
   margin: 0;
+  box-sizing: border-box;
 }
 
 
@@ -35,14 +39,19 @@ tr:nth-child(even) {
   background-color: #dddddd;
 }
 
+#centerWrapper {
+  margin: var(--margin-size);
+  height: calc(100dvh - (2 * var(--margin-size))); /* overcomplicated? yeah probably */
+}
+
 #mainWrapper {
-  width: 99%;
-  height: 98%;
+  width: 100%;
+  height: 100%;
   margin: 0;
   opacity: 1;
 
-  padding-right: 0.5%;
-  padding-left: 0.5%;
+  padding-right: 0;
+  padding-left: 0;
 
   display: flex;
   justify-content: space-between;
@@ -62,24 +71,21 @@ tr:nth-child(even) {
 
   overflow: auto;
 
-  margin-bottom: 1%;
+  margin-bottom: 0%;
 }
 
 #sidebarWrapper {
   width: 20%;
-  height: 99%;
+  height: 100%;
   align-self: flex-start;
   overflow: auto;
-  margin-bottom: 1%;
+  margin-bottom: 0;
 }
 
 
 .sidebarContent {
   background-color: white;
-  padding-right: 1%;
-  padding-top: 1%;
-  padding-bottom: 1%;
-  padding-left: 1%;
+  padding: 0.5vh;
 
   margin:0;
 }
